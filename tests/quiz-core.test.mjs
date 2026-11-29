@@ -5,20 +5,20 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-
-import {
-  MODULES,
-  QUESTIONS,
-  LEVELS,
-  getLevel,
-  scoreAnswers,
-  buildRecommendations,
-} from "../assets/js/quiz-core.js";
+import vm from "node:vm";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+// Загружаем тот самый файл, что отдаётся браузеру (классический скрипт, неймспейс CyberShield)
+const sandbox = {};
+vm.createContext(sandbox);
+vm.runInContext(readFileSync(path.join(ROOT, "assets/js/quiz-core.js"), "utf-8"), sandbox, {
+  filename: "quiz-core.js",
+});
+const { MODULES, QUESTIONS, LEVELS, getLevel, scoreAnswers, buildRecommendations } = sandbox.CyberShield;
 
 test("ровно 5 модулей, у каждого корректные данные и существующая страница", () => {
   assert.equal(MODULES.length, 5);
@@ -65,8 +65,8 @@ test("границы уровней: 0–4 риск, 5–7 базовый, 8–9
   assert.equal(getLevel(8).key, "good");
   assert.equal(getLevel(9).key, "good");
   assert.equal(getLevel(10).key, "expert");
-  assert.throws(() => getLevel(-1), RangeError);
-  assert.throws(() => getLevel(11), RangeError);
+  assert.throws(() => getLevel(-1), (e) => e.name === "RangeError");
+  assert.throws(() => getLevel(11), (e) => e.name === "RangeError");
 });
 
 test("уровни покрывают весь диапазон 0–10 без пересечений", () => {
@@ -114,9 +114,9 @@ test("пропущенный ответ (null) считается неверны
 });
 
 test("некорректная длина массива ответов отклоняется", () => {
-  assert.throws(() => scoreAnswers([]), Error);
-  assert.throws(() => scoreAnswers(new Array(9).fill(0)), Error);
-  assert.throws(() => scoreAnswers(null), Error);
+  assert.throws(() => scoreAnswers([]), (e) => e.name === "Error");
+  assert.throws(() => scoreAnswers(new Array(9).fill(0)), (e) => e.name === "Error");
+  assert.throws(() => scoreAnswers(null), (e) => e.name === "Error");
 });
 
 test("рекомендации: модули с ошибками без дублей + совет по уровню", () => {

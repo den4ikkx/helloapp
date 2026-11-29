@@ -13,14 +13,13 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { JSDOM } from "jsdom";
 
-import { QUESTIONS } from "../assets/js/quiz-core.js";
-
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const html = readFileSync(path.join(ROOT, "test.html"), "utf-8");
 
 const dom = new JSDOM(html, {
   url: "http://localhost:8000/test.html",
   pretendToBeVisual: true,
+  runScripts: "outside-only",
 });
 
 const { window } = dom;
@@ -29,15 +28,11 @@ window.HTMLElement.prototype.scrollIntoView = () => {};
 window.matchMedia = window.matchMedia || (() => ({ matches: false, addListener() {}, removeListener() {} }));
 window.confirm = () => true;
 
-globalThis.window = window;
-globalThis.document = window.document;
-globalThis.requestAnimationFrame = window.requestAnimationFrame.bind(window);
-globalThis.IntersectionObserver = undefined;
-
-// Подключаем скрипты страницы как ES-модули (порядок как в test.html)
-await import("../assets/js/main.js");
-await import("../assets/js/quiz.js");
-await import("../assets/js/audit.js");
+// Исполняем те самые классические скрипты, что подключены в test.html, в том же порядке
+for (const f of ["quiz-core.js", "stats.js", "main.js", "quiz.js", "audit.js"]) {
+  window.eval(readFileSync(path.join(ROOT, "assets/js", f), "utf-8"));
+}
+const { QUESTIONS } = window.CyberShield;
 
 const $ = (sel) => window.document.querySelector(sel);
 const change = (el) => el.dispatchEvent(new window.Event("change", { bubbles: true }));
