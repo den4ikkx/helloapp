@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" role="img" aria-label="Щит защиты аккаунта">
+  <defs>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="shieldIn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e7e9ff"/>
+    </linearGradient>
+  </defs>
+  <circle cx="240" cy="200" r="168" fill="none" stroke="#8b8cf8" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="4 10"/>
+  <circle cx="240" cy="200" r="128" fill="#ffffff" fill-opacity="0.05"/>
+  <path d="M240 62l108 38v78c0 66-45 112-108 142-63-30-108-76-108-142v-78l108-38z" fill="url(#shield)"/>
+  <path d="M240 84l88 31v65c0 54-37 93-88 118-51-25-88-64-88-118v-65l88-31z" fill="url(#shieldIn)"/>
+  <path d="M196 202l32 32 62-62" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <g>
+    <rect x="40" y="86" width="118" height="74" rx="16" fill="url(#card)"/>
+    <rect x="58" y="106" width="52" height="10" rx="5" fill="#4f46e5" opacity="0.85"/>
+    <rect x="58" y="126" width="82" height="8" rx="4" fill="#b9bdf3"/>
+    <rect x="58" y="140" width="64" height="8" rx="4" fill="#d5d8f8"/>
+    <circle cx="140" cy="104" r="12" fill="#16a34a"/>
+    <path d="M134.5 104l4 4 7-7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g>
+    <rect x="330" y="238" width="112" height="72" rx="16" fill="url(#card)"/>
+    <rect x="366" y="262" width="40" height="30" rx="7" fill="#4f46e5"/>
+    <path d="M373 262v-8a13 13 0 0 1 26 0v8" fill="none" stroke="#4f46e5" stroke-width="7"/>
+    <circle cx="386" cy="276" r="4.5" fill="#fff"/>
+    <rect x="384" y="278" width="4" height="8" rx="2" fill="#fff"/>
+  </g>
+  <g>
+    <rect x="52" y="268" width="96" height="60" rx="16" fill="url(#card)"/>
+    <circle cx="76" cy="290" r="10" fill="#7c3aed"/>
+    <rect x="94" y="284" width="40" height="9" rx="4.5" fill="#b9bdf3"/>
+    <rect x="66" y="306" width="68" height="8" rx="4" fill="#d5d8f8"/>
+  </g>
+  <circle cx="404" cy="120" r="10" fill="#34d399"/>
+  <circle cx="86" cy="212" r="6" fill="#fbbf24"/>
+  <circle cx="368" cy="66" r="6" fill="#a78bfa"/>
+  <circle cx="120" cy="52" r="8" fill="#38bdf8"/>
+</svg>
