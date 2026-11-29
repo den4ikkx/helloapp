@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тренажёр: тест из 10 вопросов и самоаудит защиты — КиберЩит</title>
+  <meta name="description" content="Интерактивный тренажёр: 10 вопросов о безопасности аккаунтов в соцсетях с выдачей результата и разбором ошибок. Плюс самоаудит уровня защиты. Анонимно.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="test">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="КиберЩит — на главную">
+        <svg class="brand-logo" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 4l22 8v16c0 14-9.4 24-22 30C19.4 52 10 42 10 28V12l22-8z" fill="#4f46e5"/>
+          <path d="M22 32l7 7 14-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-name">Кибер<span>Щит</span></span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Основное меню">
+        <a class="nav-link" data-nav="home" href="index.html">Главная</a>
+        <a class="nav-link" data-nav="modules" href="index.html#modules">Модули</a>
+        <a class="nav-link" data-nav="guide" href="instructions.html">Инструкция</a>
+        <a class="nav-link nav-cta" data-nav="test" href="test.html">Пройти тест</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <ol>
+        <li><a href="index.html">Главная</a></li>
+        <li><span aria-current="page">Тренажёр</span></li>
+      </ol>
+    </nav>
+
+    <section class="section-tight">
+      <div class="section-head" style="margin-bottom: 26px;">
+        <span class="eyebrow">Интерактивный тренажёр</span>
+        <h1>Проверьте знания и оцените защиту</h1>
+        <p class="lead">Два инструмента: тест из 10 вопросов о реальных ситуациях и самоаудит из 10 мер защиты. Всё анонимно — результаты хранятся только в вашем браузере.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Инструменты тренажёра" data-tabs>
+        <button class="tab" role="tab" id="tab-quiz" data-tab="quiz" aria-selected="true" aria-controls="panel-quiz">🧠 Тест знаний · 10 вопросов</button>
+        <button class="tab" role="tab" id="tab-audit" data-tab="audit" aria-selected="false" aria-controls="audit" tabindex="-1">🛡️ Самоаудит защиты</button>
+      </div>
+
+      <!-- ===== Вкладка: тест ===== -->
+      <div id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+        <div class="quiz-shell">
+          <noscript>
+            <div class="callout warn">
+              <div class="callout-title">⚠️ Нужен JavaScript</div>
+              <p>Тренажёр работает на JavaScript. Включите его в настройках браузера и обновите страницу. Учебные модули доступны и без него.</p>
+            </div>
+          </noscript>
+
+          <!-- Интро -->
+          <div class="quiz-card" id="quiz-intro">
+            <h2>Тест: насколько вы защищены?</h2>
+            <p>10 ситуаций из жизни: фишинговые сообщения, просьбы «друзей», настройки безопасности. Выберите один вариант ответа в каждом вопросе — в конце получите результат, уровень защиты и разбор ошибок.</p>
+            <div class="quiz-intro-facts">
+              <div class="quiz-fact"><b>10</b><span>вопросов</span></div>
+              <div class="quiz-fact"><b>≈5 мин</b><span>на прохождение</span></div>
+              <div class="quiz-fact"><b>100%</b><span>анонимно</span></div>
+            </div>
+            <p class="small muted">Ваши попытки: <strong data-stat="quiz-attempts">0</strong> · Лучший результат: <strong data-stat="quiz-best">—</strong> · Последний: <strong data-stat="quiz-last">—</strong></p>
+            <button class="btn btn-primary btn-lg" id="quiz-start">Начать тест →</button>
+            <p class="small muted" style="margin: 14px 0 0;">Не готовы? Сначала изучите <a href="index.html#modules">учебные модули</a> — тест построен по ним.</p>
+          </div>
+
+          <!-- Вопросы -->
+          <div class="quiz-card" id="quiz-play" hidden>
+            <div class="quiz-top">
+              <span class="quiz-count" id="quiz-count">Вопрос 1 из 10</span>
+              <span class="quiz-module-tag" id="quiz-module-tag">Тема</span>
+            </div>
+            <div class="quiz-progress">
+              <div class="bar" role="progressbar" aria-label="Прогресс теста" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1">
+                <div class="bar-fill" id="quiz-bar" style="width: 10%;"></div>
+              </div>
+            </div>
+            <h2 class="quiz-question" id="quiz-question" tabindex="-1"></h2>
+            <div class="options" id="quiz-options" role="radiogroup" aria-labelledby="quiz-question"></div>
+            <div class="quiz-actions">
+              <button class="btn btn-secondary" id="quiz-back" disabled>← Назад</button>
+              <button class="btn btn-primary" id="quiz-next" disabled>Далее →</button>
+            </div>
+          </div>
+
+          <!-- Результат -->
+          <div class="quiz-card" id="quiz-result" hidden>
+            <div class="result-head">
+              <div class="score-ring" aria-hidden="true">
+                <svg width="150" height="150" viewBox="0 0 150 150">
+                  <circle class="ring-bg" cx="75" cy="75" r="62" fill="none" stroke-width="12"></circle>
+                  <circle class="ring-val" id="ring-val" cx="75" cy="75" r="62" fill="none" stroke-width="12"
+                          stroke-dasharray="389.56" stroke-dashoffset="389.56"></circle>
+                </svg>
+                <div class="score-ring-label">
+                  <b id="result-score">0/10</b>
+                  <span id="result-percent">0% верно</span>
+                </div>
+              </div>
+              <div>
+                <span class="result-level-badge" id="result-level">Уровень</span>
+                <h2 style="margin-bottom: 8px;">Ваш результат</h2>
+                <p id="result-summary" style="margin: 0; max-width: 420px;"></p>
+              </div>
+            </div>
+
+            <h3>Что делать дальше</h3>
+            <ul id="result-recs"></ul>
+
+            <h3>Разбор ответов</h3>
+            <p class="small muted">Вопросы с ошибками раскрыты. Нажмите на любой вопрос, чтобы увидеть объяснение.</p>
+            <div class="review-list" id="result-review"></div>
+
+            <div class="quiz-actions">
+              <a class="btn btn-secondary" href="index.html#modules">Вернуться к модулям</a>
+              <button class="btn btn-primary" id="quiz-retry">Пройти ещё раз ↻</button>
+            </div>
+          </div>
+
+          <div class="sr-only" aria-live="polite" id="quiz-live"></div>
+          <div class="sr-only" aria-live="polite" id="result-live"></div>
+        </div>
+      </div>
+
+      <!-- ===== Вкладка: самоаудит ===== -->
+      <div id="audit" role="tabpanel" aria-labelledby="tab-audit" hidden>
+        <div class="quiz-shell">
+          <h2>Самоаудит: насколько защищён ваш аккаунт на практике?</h2>
+          <p class="muted">Отметьте меры, которые уже применены к вашим основным аккаунтам. Уровень защищённости пересчитывается мгновенно, отметки сохраняются только в этом браузере.</p>
+
+          <div class="audit-meter">
+            <div class="audit-meter-top">
+              <span class="audit-score" id="audit-score">0 из 10 мер</span>
+              <span class="audit-level" id="audit-level">Аккаунт уязвим</span>
+            </div>
+            <div class="bar" role="progressbar" aria-label="Уровень защиты" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+              <div class="bar-fill red" id="audit-bar" style="width: 0%;"></div>
+            </div>
+            <p class="audit-hint" id="audit-hint"></p>
+          </div>
+
+          <div class="checklist" id="audit-list"></div>
+
+          <p class="small muted" style="margin-top: 18px;">Подробные инструкции по каждой мере — в <a href="index.html#modules">учебных модулях</a>. Проверка анонимна: мы не знаем, кто вы и какие у вас аккаунты.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <svg class="brand-logo" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 4l22 8v16c0 14-9.4 24-22 30C19.4 52 10 42 10 28V12l22-8z" fill="#8b5cf6"/>
+            <path d="M22 32l7 7 14-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand-name">Кибер<span>Щит</span></span>
+        </a>
+        <p>Обучающая платформа о безопасности учётных записей в социальных сетях. Бесплатно, анонимно, без регистрации.</p>
+      </div>
+      <div>
+        <h3>Разделы</h3>
+        <nav class="footer-nav" aria-label="Разделы сайта">
+          <a href="index.html">Главная</a>
+          <a href="index.html#modules">Учебные модули</a>
+          <a href="test.html">Тренажёр</a>
+          <a href="instructions.html">Инструкция пользователя</a>
+        </nav>
+      </div>
+      <div>
+        <h3>Проект</h3>
+        <p>Автор: Евдокимов Матвей Витальевич, гр. 4641з.<br>СПбГУАП, кафедра № 44 · курс «Основы проектной деятельности», <span data-year>2026</span>.</p>
+      </div>
+    </div>
+    <div class="container footer-disclaimer">
+      <p><strong>Дисклеймер:</strong> платформа носит образовательный характер и не заменяет официальные рекомендации социальных сетей. Тесты анонимны: персональные данные не собираются и не передаются. <a href="instructions.html#disclaimer">Подробнее</a>.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/quiz.js"></script>
+  <script type="module" src="assets/js/audit.js"></script>
+</body>
+</html>

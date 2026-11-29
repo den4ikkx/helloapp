@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Двухфакторная аутентификация: телефон с кодом">
+  <defs>
+    <linearGradient id="tf1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14b8a6"/>
+      <stop offset="1" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect x="128" y="30" width="150" height="248" rx="26" fill="#1e293b"/>
+  <rect x="138" y="44" width="130" height="220" rx="16" fill="#ffffff"/>
+  <rect x="178" y="52" width="50" height="8" rx="4" fill="#cbd5e1"/>
+  <text x="203" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#5c6579">Код входа</text>
+  <g font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#0d9488" text-anchor="middle">
+    <text x="163" y="140">4</text><text x="191" y="140">8</text><text x="219" y="140">2</text>
+    <text x="163" y="180">9</text><text x="191" y="180">1</text><text x="219" y="180">7</text>
+  </g>
+  <rect x="156" y="196" width="94" height="10" rx="5" fill="#e3e7f2"/>
+  <rect x="156" y="196" width="62" height="10" rx="5" fill="#14b8a6"/>
+  <text x="203" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#9aa2b8">обновится через 0:24</text>
+  <circle cx="203" cy="252" r="7" fill="#cbd5e1"/>
+  <g>
+    <circle cx="292" cy="72" r="42" fill="url(#tf1)"/>
+    <path d="M292 46l22 8v16c0 14-9.4 24-22 30-12.6-6-22-16-22-30V54l22-8z" fill="#ffffff" fill-opacity="0.25"/>
+    <path d="M280 72l9 9 16-16" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g>
+    <rect x="42" y="180" width="76" height="76" rx="14" fill="#ffffff"/>
+    <g fill="#1e293b">
+      <rect x="54" y="192" width="20" height="20" rx="3"/>
+      <rect x="86" y="192" width="20" height="20" rx="3"/>
+      <rect x="54" y="224" width="20" height="20" rx="3"/>
+      <rect x="86" y="224" width="9" height="9"/>
+      <rect x="97" y="235" width="9" height="9"/>
+      <rect x="86" y="244" width="9" height="0.1"/>
+    </g>
+    <rect x="60" y="198" width="8" height="8" fill="#ffffff"/>
+    <rect x="92" y="198" width="8" height="8" fill="#ffffff"/>
+    <rect x="60" y="230" width="8" height="8" fill="#ffffff"/>
+  </g>
+  <circle cx="70" cy="84" r="8" fill="#5eead4"/>
+  <circle cx="330" cy="180" r="6" fill="#a78bfa"/>
+  <circle cx="352" cy="230" r="9" fill="#fbbf24"/>
+</svg>
